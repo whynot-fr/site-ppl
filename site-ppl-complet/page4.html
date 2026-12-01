@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checklists & QCM — Carnet PPL</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-tag">PPL(A)</span>
+        <span>Aide-Mémoire Pilote</span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <ul class="nav-links">
+          <li><a href="index.html" class="">Accueil</a></li>
+<li><a href="page1.html" class="">Théorique</a></li>
+<li><a href="page2.html" class="">Navigation & Perfos</a></li>
+<li><a href="page3.html" class="">Météo & Radio</a></li>
+<li><a href="page4.html" class="active">Checklists & QCM</a></li>
+        </ul>
+      </nav>
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Changer le thème">
+        Mode sombre
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-intro">
+      <span class="kicker">MODULE 04 &bull; PRATIQUE</span>
+      <h1>Checklist dossier de vol & QCM d'entraînement</h1>
+      <p class="lead">Vérifiez votre préparation avant de rejoindre l'avion et testez vos connaissances.</p>
+    </section>
+
+    
+<div class="grid-2" style="margin-bottom:2rem;">
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+      <h2 style="margin:0;">Checklist avant départ (Dossier)</h2>
+      <button type="button" id="reset-checklist" class="btn btn-secondary" style="padding:0.35rem 0.65rem; font-size:0.8rem;">Réinitialiser</button>
+    </div>
+    <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:0.75rem;">Vos cases cochées restent enregistrées dans votre navigateur.</p>
+
+    <label class="checklist-item">
+      <input type="checkbox" data-check-id="notam">
+      <span><strong>NOTAM &amp; SUP AIP :</strong> Consultation des restrictions actives sur le trajet, départ et dégagement.</span>
+    </label>
+    <label class="checklist-item">
+      <input type="checkbox" data-check-id="azba">
+      <span><strong>Carte AZBA (RTBA) :</strong> Vérification des créneaux d'activité des zones très basse altitude.</span>
+    </label>
+    <label class="checklist-item">
+      <input type="checkbox" data-check-id="meteo">
+      <span><strong>Dossier Météo :</strong> TEMSI Euroc, cartes des vents, METAR et TAF des terrains concernés.</span>
+    </label>
+    <label class="checklist-item">
+      <input type="checkbox" data-check-id="centrage">
+      <span><strong>Masse et centrage :</strong> Calcul vérifié dans l'enveloppe du manuel de vol + distances de décollage/atterrissage.</span>
+    </label>
+    <label class="checklist-item">
+      <input type="checkbox" data-check-id="carbu">
+      <span><strong>Avitaillement :</strong> Vérification visuelle (jauge mécanique) cohérente avec le log de navigation.</span>
+    </label>
+    <label class="checklist-item">
+      <input type="checkbox" data-check-id="docs">
+      <span><strong>Documents bord &amp; pilote :</strong> Licence, médical valide, pièce d'identité, carnet de route, certificat de navigabilité.</span>
+    </label>
+  </div>
+
+  <div>
+    <h2 style="margin-bottom:0.75rem;">Entraînement QCM Théorique</h2>
+    <div id="quiz-container"></div>
+  </div>
+</div>
+
+  </main>
+
+  <footer class="site-footer">
+    Support pédagogique PPL(A) &mdash; Ne remplace pas le manuel de vol (POH) ni la documentation officielle SIA / AIP.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

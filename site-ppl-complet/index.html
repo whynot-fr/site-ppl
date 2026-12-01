@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accueil — Carnet PPL</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-tag">PPL(A)</span>
+        <span>Aide-Mémoire Pilote</span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <ul class="nav-links">
+          <li><a href="index.html" class="active">Accueil</a></li>
+<li><a href="page1.html" class="">Théorique</a></li>
+<li><a href="page2.html" class="">Navigation & Perfos</a></li>
+<li><a href="page3.html" class="">Météo & Radio</a></li>
+<li><a href="page4.html" class="">Checklists & QCM</a></li>
+        </ul>
+      </nav>
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Changer le thème">
+        Mode sombre
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-intro">
+      <span class="kicker">FORMATION PILOTE PRIVÉ AVION</span>
+      <h1>Aide-mémoire & outils de préparation PPL(A)</h1>
+      <p class="lead">Fiches de révision synthétiques, calculateurs de navigation et QCM d'entraînement conçus pour la préparation des vols VFR et de l'examen théorique.</p>
+    </section>
+
+    
+<div class="grid-2" style="margin-bottom:2rem;">
+  <a href="page1.html" class="card card-link">
+    <div class="card-meta">MODULE 01 &bull; RÉGLEMENTATION &amp; MÉCANIQUE</div>
+    <h2>Cours théoriques essentiels</h2>
+    <p>Espaces aériens VFR, minima VMC, règles de priorité, altimétrie (QNH, QFE, FL) et facteurs de charge en virage.</p>
+    <span class="card-cta">Ouvrir les fiches &rarr;</span>
+  </a>
+
+  <a href="page2.html" class="card card-link">
+    <div class="card-meta">MODULE 02 &bull; PRÉPARATION DE VOL</div>
+    <h2>Navigation &amp; Calculateurs</h2>
+    <p>Calcul mental du facteur de base, dérive maximale, outil de calcul de vent traversier et bilan carburant VFR.</p>
+    <span class="card-cta">Accéder aux outils &rarr;</span>
+  </a>
+
+  <a href="page3.html" class="card card-link">
+    <div class="card-meta">MODULE 03 &bull; OPÉRATIONS</div>
+    <h2>Météo aéronautique &amp; Phraséologie</h2>
+    <p>Décodage rapide des METAR/TAF, codes temps présent et trame type des messages radio en auto-information et contrôle.</p>
+    <span class="card-cta">Consulter les mémo &rarr;</span>
+  </a>
+
+  <a href="page4.html" class="card card-link">
+    <div class="card-meta">MODULE 04 &bull; PRATIQUE &amp; EXAMEN</div>
+    <h2>Checklists &amp; Entraînement QCM</h2>
+    <p>Checklist interactive de préparation avant vol (mémorisée sur votre appareil) et série de questions types examen PPL.</p>
+    <span class="card-cta">Démarrer la révision &rarr;</span>
+  </a>
+</div>
+
+<div class="card">
+  <h2>Repères rapides avant le briefing</h2>
+  <div class="table-wrap" style="margin-top:0.85rem; margin-bottom:0;">
+    <table>
+      <thead>
+        <tr>
+          <th>Paramètre</th>
+          <th>Valeur clé</th>
+          <th>Règle mnémotechnique / Usage</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Gradient altimétrique</td>
+          <td class="mono">1 hPa &approx; 28 ft</td>
+          <td>Haute vers basse pression : l'avion est plus bas que l'altitude lue.</td>
+        </tr>
+        <tr>
+          <td>Facteur de base (Fb)</td>
+          <td class="mono">Fb = 60 / Vp (kt)</td>
+          <td>Temps sans vent : <span class="mono">t (min) = Distance (NM) &times; Fb</span>.</td>
+        </tr>
+        <tr>
+          <td>Réserve carburant VFR</td>
+          <td class="mono">30 min (jour) / 45 min (nuit)</td>
+          <td>Réglementation Part-NCO (en plus du délestage et du roulage).</td>
+        </tr>
+        <tr>
+          <td>Transpondeur VFR standard</td>
+          <td class="mono">7000</td>
+          <td>7700 détresse &bull; 7600 panne radio &bull; 7500 intervention illicite.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+  </main>
+
+  <footer class="site-footer">
+    Support pédagogique PPL(A) &mdash; Ne remplace pas le manuel de vol (POH) ni la documentation officielle SIA / AIP.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

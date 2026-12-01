@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cours théoriques — Carnet PPL</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-tag">PPL(A)</span>
+        <span>Aide-Mémoire Pilote</span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <ul class="nav-links">
+          <li><a href="index.html" class="">Accueil</a></li>
+<li><a href="page1.html" class="active">Théorique</a></li>
+<li><a href="page2.html" class="">Navigation & Perfos</a></li>
+<li><a href="page3.html" class="">Météo & Radio</a></li>
+<li><a href="page4.html" class="">Checklists & QCM</a></li>
+        </ul>
+      </nav>
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Changer le thème">
+        Mode sombre
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-intro">
+      <span class="kicker">MODULE 01 &bull; THÉORIE</span>
+      <h1>Réglementation, altimétrie & mécanique du vol</h1>
+      <p class="lead">Les fondamentaux réglementaires SERA et les formules indispensables à connaître par cœur.</p>
+    </section>
+
+    
+<div class="card" style="margin-bottom:1.5rem;">
+  <h2>1. Minima VMC en espace aérien non contrôlé (Classe G)</h2>
+  <p style="color:var(--text-muted); margin-bottom:1rem;">Conditions météorologiques de vol à vue applicables en France métropolitaine (SERA).</p>
+  <div class="table-wrap" style="margin-bottom:0;">
+    <table>
+      <thead>
+        <tr>
+          <th>Bande d'altitude</th>
+          <th>Visibilité en vol</th>
+          <th>Distance des nuages</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Au-dessus du FL 100</td>
+          <td class="mono">8 km</td>
+          <td>1 500 m horizontalement &bull; 300 m (1 000 ft) verticalement</td>
+        </tr>
+        <tr>
+          <td>Sous le FL 100 et au-dessus de 3 000 ft AMSL (ou 1 000 ft ASFC)</td>
+          <td class="mono">5 km</td>
+          <td>1 500 m horizontalement &bull; 300 m (1 000 ft) verticalement</td>
+        </tr>
+        <tr>
+          <td>À ou sous 3 000 ft AMSL (ou 1 000 ft ASFC, le plus élevé)</td>
+          <td class="mono">5 km (1 500 m si V &le; 140 kt)</td>
+          <td>Hors des nuages et en vue de la surface</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="grid-2" style="margin-bottom:1.5rem;">
+  <div class="card">
+    <h2>2. Calages altimétriques</h2>
+    <ul style="padding-left:1.2rem; color:var(--text-muted);">
+      <li style="margin-bottom:0.5rem;"><strong style="color:var(--text-main);">QNH :</strong> Pression ramenée au niveau moyen de la mer. L'altimètre indique une <em>altitude</em> (AMSL). Au sol, il affiche l'altitude topographique du terrain.</li>
+      <li style="margin-bottom:0.5rem;"><strong style="color:var(--text-main);">QFE :</strong> Pression mesurée au point de référence de l'aérodrome. L'altimètre indique une <em>hauteur</em> par rapport au terrain (0 ft au sol).</li>
+      <li><strong style="color:var(--text-main);">1013,25 hPa (STD) :</strong> Calage utilisé au-dessus de l'altitude de transition (TA). L'altimètre affiche un <em>niveau de vol</em> (FL).</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>3. Facteur de charge en virage</h2>
+    <p style="color:var(--text-muted); margin-bottom:0.75rem;">En virage symétrique en palier, le facteur de charge dépend uniquement de l'inclinaison (&phi;) : <span class="mono">n = 1 / cos(&phi;)</span>.</p>
+    <div class="table-wrap" style="margin-bottom:0;">
+      <table>
+        <thead>
+          <tr>
+            <th>Inclinaison</th>
+            <th>Facteur de charge (n)</th>
+            <th>Majoration Vs</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">30°</td><td class="mono">1,15 g</td><td class="mono">+7 %</td></tr>
+          <tr><td class="mono">45°</td><td class="mono">1,41 g</td><td class="mono">+19 %</td></tr>
+          <tr><td class="mono">60°</td><td class="mono">2,00 g</td><td class="mono">+41 %</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="callout">
+  <strong>Règles de priorité en vol (SERA.3210) :</strong> En convergence à même niveau, l'aéronef qui voit l'autre à sa droite cède le passage. Ordre de priorité par manœuvrabilité : Ballons &gt; Planeurs &gt; Dirigeables &gt; Avions / Hélicoptères. Un aéronef en détresse ou à l'atterrissage a toujours la priorité.
+</div>
+
+  </main>
+
+  <footer class="site-footer">
+    Support pédagogique PPL(A) &mdash; Ne remplace pas le manuel de vol (POH) ni la documentation officielle SIA / AIP.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

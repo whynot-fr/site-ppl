@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navigation & Performances — Carnet PPL</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-tag">PPL(A)</span>
+        <span>Aide-Mémoire Pilote</span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <ul class="nav-links">
+          <li><a href="index.html" class="">Accueil</a></li>
+<li><a href="page1.html" class="">Théorique</a></li>
+<li><a href="page2.html" class="active">Navigation & Perfos</a></li>
+<li><a href="page3.html" class="">Météo & Radio</a></li>
+<li><a href="page4.html" class="">Checklists & QCM</a></li>
+        </ul>
+      </nav>
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Changer le thème">
+        Mode sombre
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-intro">
+      <span class="kicker">MODULE 02 &bull; NAVIGATION</span>
+      <h1>Calculateurs de vol & navigation à l'estime</h1>
+      <p class="lead">Outils interactifs pour vérifier vos composantes de vent et votre devis carburant avant le vol.</p>
+    </section>
+
+    
+<div class="grid-2" style="margin-bottom:1.5rem;">
+  <div class="card">
+    <span class="kicker">OUTIL 01</span>
+    <h2>Calculateur de vent traversier</h2>
+    <p style="color:var(--text-muted); margin-bottom:1rem;">Vérifiez rapidement les composantes de vent par rapport aux limites de votre avion (POH).</p>
+    <form id="wind-calc-form">
+      <div class="form-row">
+        <div>
+          <label for="rwy-qfu">QFU Piste (°)</label>
+          <input type="number" id="rwy-qfu" min="1" max="360" value="240" required>
+        </div>
+        <div>
+          <label for="wind-dir">Direction vent (°)</label>
+          <input type="number" id="wind-dir" min="0" max="360" value="280" required>
+        </div>
+        <div>
+          <label for="wind-spd">Force vent (kt)</label>
+          <input type="number" id="wind-spd" min="0" max="100" value="16" required>
+        </div>
+      </div>
+      <button type="submit" class="btn">Calculer les composantes</button>
+    </form>
+    <div id="wind-result" class="result-box">Entrez les paramètres du METAR ou de la manche à air.</div>
+  </div>
+
+  <div class="card">
+    <span class="kicker">OUTIL 02</span>
+    <h2>Devis temps &amp; carburant</h2>
+    <p style="color:var(--text-muted); margin-bottom:1rem;">Estimation rapide d'une branche ou d'une navigation complète avec réserve réglementaire.</p>
+    <form id="fuel-calc-form">
+      <div class="form-row">
+        <div>
+          <label for="nav-dist">Distance (NM)</label>
+          <input type="number" id="nav-dist" min="1" step="0.1" value="85" required>
+        </div>
+        <div>
+          <label for="nav-gs">Vitesse sol Gs (kt)</label>
+          <input type="number" id="nav-gs" min="40" max="250" value="105" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div>
+          <label for="nav-burn">Conso horaire (L/h)</label>
+          <input type="number" id="nav-burn" min="5" step="0.5" value="26" required>
+        </div>
+        <div>
+          <label for="nav-reserve">Réserve finale (min)</label>
+          <select id="nav-reserve">
+            <option value="30" selected>30 min (VFR Jour)</option>
+            <option value="45">45 min (VFR Nuit / Marge)</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit" class="btn">Calculer le bilan</button>
+    </form>
+    <div id="fuel-result" class="result-box">Le résultat inclut 2 L forfaitaires pour le roulage.</div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Méthode du calcul mental en vol (Estime)</h2>
+  <div class="grid-3" style="margin-top:0.85rem;">
+    <div>
+      <h3>1. Dérive maximale (Xmax)</h3>
+      <p style="color:var(--text-muted); font-size:0.92rem;">
+        <span class="mono">Xmax = Vw &times; Fb</span><br>
+        Exemple : Vent de 20 kt avec un Fb de 0,6 (100 kt) donne une dérive max de <span class="mono">12°</span>.
+      </p>
+    </div>
+    <div>
+      <h3>2. Dérive réelle (X)</h3>
+      <p style="color:var(--text-muted); font-size:0.92rem;">
+        <span class="mono">X = Xmax &times; sin(&alpha;)</span><br>
+        Repères : angle au vent 30° &rarr; 0,5 &times; Xmax ; 45° &rarr; 0,7 &times; Xmax ; 60° &rarr; 0,9 &times; Xmax.
+      </p>
+    </div>
+    <div>
+      <h3>3. Règle du 1 sur 60</h3>
+      <p style="color:var(--text-muted); font-size:0.92rem;">
+        Un écart latéral de <span class="mono">1 NM</span> à <span class="mono">60 NM</span> représente une erreur de route de <span class="mono">1°</span>. À 30 NM, 1 NM vaut 2°.
+      </p>
+    </div>
+  </div>
+</div>
+
+  </main>
+
+  <footer class="site-footer">
+    Support pédagogique PPL(A) &mdash; Ne remplace pas le manuel de vol (POH) ni la documentation officielle SIA / AIP.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

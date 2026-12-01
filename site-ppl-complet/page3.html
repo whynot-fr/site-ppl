@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Météo & Radio — Carnet PPL</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-tag">PPL(A)</span>
+        <span>Aide-Mémoire Pilote</span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <ul class="nav-links">
+          <li><a href="index.html" class="">Accueil</a></li>
+          <li><a href="page1.html" class="">Théorique</a></li>
+          <li><a href="page2.html" class="">Navigation & Perfos</a></li>
+          <li><a href="page3.html" class="active">Météo & Radio</a></li>
+          <li><a href="page4.html" class="">Checklists & QCM</a></li>
+        </ul>
+      </nav>
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Changer le thème">
+        Mode sombre
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-intro">
+      <span class="kicker">MODULE 03 &bull; OPÉRATIONS</span>
+      <h1>Météorologie aéronautique & phraséologie</h1>
+      <p class="lead">Consultation du METAR/TAF actuel d'un aérodrome, méthode de décodage et structure des communications radio VFR.</p>
+    </section>
+
+    <!-- NOUVEAU BLOC : METAR / TAF ACTUEL PAR AÉRODROME -->
+    <div class="card" style="margin-bottom:1.5rem;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:1rem;">
+        <div>
+          <span class="kicker" style="margin-bottom:0.15rem;">TEMPS RÉEL</span>
+          <h2 style="margin:0;">METAR &amp; TAF actuel d'un aérodrome</h2>
+        </div>
+        <a id="metar-taf-link" href="https://metar-taf.com/fr?c=475603.-3122.11&hl=LFJR" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="text-decoration:none; font-size:0.85rem;">
+          Ouvrir LFJR sur metar-taf.com &#8599;
+        </a>
+      </div>
+
+      <form id="metar-search-form" class="form-row" style="align-items:end;">
+        <div>
+          <label for="icao-preset">Aérodromes fréquents</label>
+          <select id="icao-preset">
+            <option value="">-- Choisir un terrain --</option>
+          </select>
+        </div>
+        <div>
+          <label for="icao-input">Ou code OACI (4 lettres)</label>
+          <input type="text" id="icao-input" maxlength="4" placeholder="Ex: LFJR, LFQB, LFPN" style="text-transform:uppercase;" required>
+        </div>
+        <div>
+          <button type="submit" class="btn" style="width:100%;">Actualiser le METAR</button>
+        </div>
+      </form>
+
+      <p id="metar-status" style="font-size:0.88rem; color:var(--text-muted); margin-bottom:0.75rem;"></p>
+
+      <div style="margin-bottom:1rem;">
+        <div class="card-meta">MESSAGE METAR BRUT</div>
+        <div id="metar-raw" class="callout mono" style="margin:0.35rem 0 0 0; font-weight:600;">Chargement...</div>
+      </div>
+
+      <div class="grid-2" style="margin-top:1rem;">
+        <div style="padding:1rem; background:var(--bg-subtle); border-radius:var(--radius);">
+          <div class="card-meta">LECTURE RAPIDE</div>
+          <ul id="metar-decoded" style="padding-left:1.1rem; font-size:0.92rem; color:var(--text-main);"></ul>
+        </div>
+        <div style="padding:1rem; background:var(--bg-subtle); border-radius:var(--radius);">
+          <div class="card-meta">PRÉVISION TAF</div>
+          <p id="taf-raw" class="mono" style="font-size:0.86rem; color:var(--text-main); white-space:pre-wrap;">Chargement...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- GUIDE DE DÉCODAGE METAR -->
+    <div class="card" style="margin-bottom:1.5rem;">
+      <h2>Méthode de décodage d'un message METAR</h2>
+      <div class="callout mono" style="margin-top:0.75rem;">
+        METAR LFQB 301400Z 25014G24KT 9999 FEW035 SCT050 11/04 Q1018 NOSIG=
+      </div>
+      <div class="table-wrap" style="margin-bottom:0;">
+        <table>
+          <thead>
+            <tr>
+              <th>Groupe</th>
+              <th>Signification</th>
+              <th>Impact pilote</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">LFQB 301400Z</td>
+              <td>Aérodrome de Troyes-Barberey, le 30 du mois à 14h00 UTC</td>
+              <td>Vérifier l'heure locale (UTC+1 hiver / UTC+2 été).</td>
+            </tr>
+            <tr>
+              <td class="mono">25014G24KT</td>
+              <td>Vent du 250° vrai pour 14 kt, rafales à 24 kt</td>
+              <td>Majorer la vitesse d'approche de la moitié de la rafale (+5 kt).</td>
+            </tr>
+            <tr>
+              <td class="mono">9999</td>
+              <td>Visibilité horizontale supérieure ou égale à 10 km</td>
+              <td>Conditions VMC largement assurées côté visibilité.</td>
+            </tr>
+            <tr>
+              <td class="mono">FEW035 SCT050</td>
+              <td>1 à 2 octas à 3 500 ft AAL, 3 à 4 octas à 5 000 ft AAL</td>
+              <td>Pas de plafond (le plafond débute à BKN : 5 à 7 octas).</td>
+            </tr>
+            <tr>
+              <td class="mono">11/04</td>
+              <td>Température +11 °C, point de rosée +4 °C</td>
+              <td>Écart T - Td = 7 °C (risque de brouillard faible, surveiller givrage carbu).</td>
+            </tr>
+            <tr>
+              <td class="mono">Q1018</td>
+              <td>QNH 1018 hPa</td>
+              <td>Calage altimétrique à afficher avant le décollage.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PHRASÉOLOGIE RADIO -->
+    <div class="card">
+      <h2>Trame radio type : Premier contact SIV / Contrôle</h2>
+      <p style="color:var(--text-muted); margin-bottom:1rem;">Structure standard après l'appel initial et la réponse du contrôleur :</p>
+      <div class="grid-2">
+        <div style="padding:1rem; background:var(--bg-subtle); border-radius:var(--radius);">
+          <div class="card-meta">1. APPEL INITIAL</div>
+          <p class="mono" style="color:var(--text-main);">« Seine Info, F-GXYZ, bonjour. »</p>
+        </div>
+        <div style="padding:1rem; background:var(--bg-subtle); border-radius:var(--radius);">
+          <div class="card-meta">2. MESSAGE COMPLET (QUI / OÙ / QUOI)</div>
+          <p class="mono" style="color:var(--text-main);">« F-GXYZ, DR400, en provenance de Troyes à destination d'Auxerre, 5 minutes au sud de Saint-Florentin, 3 500 pieds QNH 1018, pour information de vol. »</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    Support pédagogique PPL(A) &mdash; Ne remplace pas le manuel de vol (POH) ni la documentation officielle SIA / AIP.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
